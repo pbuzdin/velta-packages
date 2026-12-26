@@ -1,0 +1,17 @@
+Package: velta-cli
+Version: 1.0.1
+Section: utils
+Priority: optional
+Architecture: amd64
+Depends: libdbus-1-3
+Maintainer: pbuzdin <pbuzdin@users.noreply.github.com>
+Homepage: https://github.com/pbuzdin/velta
+Description: Velta CLI and TUI
+ Minimal, secure command-line and terminal UI for Velta.
+Filename: ./velta-cli_1.0.1_amd64.deb
+Size: 9583068
+MD5sum: b7da45b60ea71eebeafb307f3d227df1
+SHA1: e12a0a3ef4493992e927338755466dd39b598932
+SHA256: bc043e1bf4b6b1175f2c10258dc7ac5f4f93f6c44099217883f1215f9b247668
+SHA512: f8cdedc8e8e11e99d0d9e477facdd0d7ee5219d8754b40345d1c540d6fd093bc951e2b59c2b27780b4bf67c6cf8a4ada998011d44e4c175cfae09d22cdd58499
+
