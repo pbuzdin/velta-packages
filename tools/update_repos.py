@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import datetime
+import datetime
 import email.utils
 import gzip
 import hashlib
@@ -104,7 +105,7 @@ def build_repo_dir(subdir, arch, deb_path, filename):
         "Origin: Velta\n"
         "Label: Velta CLI\n"
         "Suite: stable\n"
-        f"Date: {email.utils.formatdate(time.time(), usegmt=True)}\n"
+        f"Date: {email.utils.format_datetime(datetime.datetime.fromisoformat(rel['published_at'].replace('Z', '+00:00')), usegmt=True)}\n"
         "SHA256:\n"
         + "\n".join(sha256_lines)
         + "\n"
