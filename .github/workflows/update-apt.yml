@@ -1,0 +1,78 @@
+name: update APT repositories
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "linux/**"
+      - "termux/**"
+      - "tools/update_repos.py"
+      - ".github/workflows/update-apt.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.bump.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Build linux/ and termux/ flat APT repos from latest cli-v* release
+        id: bump
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 tools/update_repos.py
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A linux termux
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "chore(apt): update Velta CLI packages"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  verify:
+    needs: update
+    if: ${{ always() && (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || needs.update.outputs.changed == 'true') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Verify Termux .deb metadata and bionic ELF interpreter
+        run: |
+          set -euo pipefail
+          deb=$(ls termux/velta-cli_*_aarch64.deb)
+          [ "$(dpkg-deb -f "$deb" Package)" = velta-cli ]
+          [ "$(dpkg-deb -f "$deb" Architecture)" = aarch64 ]
+          tmp=$(mktemp -d)
+          dpkg-deb -x "$deb" "$tmp"
+          file "$tmp/usr/bin/velta"
+          readelf -l "$tmp/usr/bin/velta" | grep '/system/bin/linker64'
+          rm -rf "$tmp"
+
+      - name: Verify Linux apt install from local HTTP server in Docker
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory "$PWD" &
+          srv=$!
+          trap 'kill $srv 2>/dev/null || true' EXIT
+          sleep 1
+          docker run --rm --network host ubuntu:24.04 bash -euo pipefail -c '
+            echo "deb [trusted=yes] http://127.0.0.1:8080/linux ./" > /etc/apt/sources.list.d/velta.list
+            apt-get update
+            apt-get install -y --no-install-recommends velta-cli
+            velta --version
+            dpkg -s velta-cli | grep -E "^(Package|Version|Architecture|Depends):"
+          '

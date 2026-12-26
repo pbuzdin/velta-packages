@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Velta CLI package repository</title>
+  <style>
+    body { max-width: 760px; margin: 2rem auto; padding: 0 1rem; font-family: system-ui, sans-serif; background: #0f0f14; color: #f2f2f5; line-height: 1.5; }
+    a { color: #5aa2e6; }
+    code, pre { font-family: ui-monospace, Consolas, monospace; background: #1c1c26; color: #f4f4f4; }
+    code { padding: 0.1em 0.35em; border-radius: 4px; }
+    pre { padding: 0.8rem 1rem; border-radius: 8px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>Velta CLI package repository</h1>
+  <p>APT packages for <a href="https://github.com/pbuzdin/velta">Velta CLI</a>
+    (<code>velta</code> / <code>velta-cli</code>). Releases are published from
+    <a href="https://github.com/pbuzdin/velta/releases">GitHub Releases</a>.</p>
+
+  <h2>Debian / Ubuntu (x86_64)</h2>
+  <pre>echo "deb [trusted=yes] https://pbuzdin.github.io/velta-packages/linux ./" \
+  | sudo tee /etc/apt/sources.list.d/velta-cli.list
+sudo apt update
+sudo apt install velta-cli</pre>
+
+  <h2>Android Termux (arm64)</h2>
+  <pre>echo "deb [trusted=yes] https://pbuzdin.github.io/velta-packages/termux ./" \
+  &gt; "$PREFIX/etc/apt/sources.list.d/velta-cli.list"
+pkg update
+pkg install velta-cli</pre>
+
+  <p>Repository contents: <a href="linux/Packages">linux/Packages</a> ·
+    <a href="termux/Packages">termux/Packages</a></p>
+</body>
+</html>
