@@ -6,6 +6,10 @@ GitHub Pages APT repositories for Velta CLI, served at
 - `linux/` — Debian/Ubuntu x86_64 (`Architecture: amd64`) flat APT repository.
 - `termux/` — Android Termux arm64 (`Architecture: aarch64`) flat APT repository.
 
+Termux setup targets arm64 (`aarch64`) apt-based Termux on its host shell (not
+`pacman` Termux or `proot-distro`). If `pkg update` aborts during Termux's main
+mirror check, use `termux-change-repo` or `apt update && apt install -y velta-cli`.
+
 Setup instructions live on the [index page](https://pbuzdin.github.io/velta-packages/).
 
 ## Updates

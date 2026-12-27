@@ -29,6 +29,12 @@ sudo apt install velta-cli</pre>
   &gt; "$PREFIX/etc/apt/sources.list.d/velta-cli.list"
 pkg update
 pkg install velta-cli</pre>
+  <p>Requires arm64 (<code>aarch64</code>) apt-based Termux in its own shell (not
+  Termux’s <code>pacman</code> build or <code>proot-distro</code>). <code>pkg update</code>
+  checks Termux’s main mirror first and exits early if that check fails — switch
+  mirror with <code>termux-change-repo</code> or run
+  <code>apt update &amp;&amp; apt install -y velta-cli</code> instead. The APT index
+  refreshes every 15 minutes after a stable CLI release, plus Pages publish time.</p>
 
   <p>Repository contents: <a href="linux/Packages">linux/Packages</a> ·
     <a href="termux/Packages">termux/Packages</a></p>
