@@ -1,5 +1,5 @@
 Package: velta-cli
-Version: 1.0.1
+Version: 1.0.3
 Section: utils
 Priority: optional
 Architecture: aarch64
@@ -7,10 +7,10 @@ Maintainer: pbuzdin <pbuzdin@users.noreply.github.com>
 Homepage: https://github.com/pbuzdin/velta
 Description: Velta CLI and TUI
  Minimal, secure command-line and terminal UI for Velta.
-Filename: ./velta-cli_1.0.1_aarch64.deb
-Size: 8928296
-MD5sum: c0dea48cc05ec9a00633ce69e2179b0a
-SHA1: 0b7a6188942b2b1b683ade962ade18ee74af9e74
-SHA256: f9ed6b39ef08d36942c31a0716b12b79bab933cc1f478807ae92d1a043798292
-SHA512: 43cc7bc56e2bd9f671ad55365fc7eecf53f5928eb39d5da6e0d43b40cadf285d8f3751b2ab6d8933029ecaefc96859c7618c059befa5ec52d8d2cd3e6c53f380
+Filename: ./velta-cli_1.0.3_aarch64.deb
+Size: 8947908
+MD5sum: 8c532e0f1dfa73d521a7aec09b8e8dba
+SHA1: af5cd28f74993aa0b52e446ecf5b8f35b31148ee
+SHA256: 1f060ff3fd9d67f9db157fdea5e87cd66a835645187f74969683d3c991defbfd
+SHA512: 2d9caca77183915844049df8fdcfb2411acd45a92f69e95eb2900f95c9883c888a1da8a13fa1c9bb9d611df498994999a1ad5ec1c8e782a7dac66181c631b07a
 
